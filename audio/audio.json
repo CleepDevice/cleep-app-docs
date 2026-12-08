@@ -1,9 +1,9 @@
 {
-  "version": "2.2.1",
+  "version": "3.0.0",
   "doc": {
     "select_device": {
       "descriptions": {
-        "short": "Select audio device",
+        "short": "Select audio device and restart Cleep to reset audio context.",
         "long": null
       },
       "args": [
@@ -16,17 +16,15 @@
           "formats": []
         }
       ],
-      "returns": [
-        {
-          "description": "True if device saved successfully",
-          "formats": [],
-          "type": "bool"
-        }
-      ],
+      "returns": [],
       "raises": [
         {
           "description": "if parameter is invalid",
           "type": "custom<InvalidParameter>"
+        },
+        {
+          "description": "if driver switch fails",
+          "type": "custom<CommandError>"
         }
       ],
       "deprecated": null
@@ -38,7 +36,7 @@
       },
       "args": [
         {
-          "description": "playback volume percentage",
+          "description": "playback volume percentage (None to keep current)",
           "name": "playback",
           "type": "int",
           "optional": false,
@@ -46,7 +44,7 @@
           "formats": []
         },
         {
-          "description": "capture volume percentage",
+          "description": "capture volume percentage (None to keep current)",
           "name": "capture",
           "type": "int",
           "optional": false,
@@ -83,8 +81,8 @@
     },
     "test_recording": {
       "descriptions": {
-        "short": "Record sound during few seconds and play it",
-        "long": null
+        "short": "Request capture resource to record a few seconds then play it back.",
+        "long": "Recording/playback runs asynchronously in ``_resource_acquired`` once\nthe resource is granted; this command only starts the request."
       },
       "args": [],
       "returns": [],
