@@ -1,5 +1,5 @@
 {
-  "version": "v2.3.0",
+  "version": "3.0.0",
   "doc": {
     "backup_cleep_config": {
       "descriptions": {
@@ -84,7 +84,9 @@
           "type": "list",
           "optional": false,
           "default": null,
-          "formats": []
+          "formats": [
+            "[ str, str, ... ]"
+          ]
         }
       ],
       "returns": [
