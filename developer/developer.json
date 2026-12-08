@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
+  "version": "4.0.0",
   "doc": {
     "build_application": {
       "descriptions": {
@@ -42,9 +42,9 @@
       ],
       "returns": [
         {
-          "description": "archive infos",
+          "description": "check results for backend/frontend/scripts/tests/changelog/breaking_changes/firmwares",
           "formats": [
-            "{url (string): archive url,name (string): archive name (usually name of module)}"
+            "{backend (dict): backend check report (errors/warnings/\u2026),frontend (dict): frontend check report,scripts (dict): scripts check report,tests (dict): tests check report,changelog (dict): changelog check report,breaking_changes (dict): breaking changes report,firmwares (dict): firmwares check report,}"
           ],
           "type": "dict"
         }
@@ -65,6 +65,82 @@
           "optional": false,
           "default": null,
           "formats": []
+        },
+        {
+          "description": "core base class. Defaults to CleepModule.",
+          "name": "base_class",
+          "type": "str",
+          "optional": true,
+          "default": "CleepModule",
+          "formats": []
+        },
+        {
+          "description": "market category. Defaults to APPLICATION.",
+          "name": "category",
+          "type": "str",
+          "optional": true,
+          "default": "APPLICATION",
+          "formats": []
+        },
+        {
+          "description": "MODULE_TAGS. Defaults to None",
+          "name": "tags",
+          "type": "list",
+          "optional": true,
+          "default": "None::\n[\n    tag (str): market tag,\n    ",
+          "formats": [
+            "[tag (str): market tag,...]"
+          ]
+        },
+        {
+          "description": "MODULE_DEPS (other Cleep apps). Defaults to None",
+          "name": "deps",
+          "type": "list",
+          "optional": true,
+          "default": "None::\n[\n    module (str): dependency module name,\n    ",
+          "formats": [
+            "[module (str): dependency module name,...]"
+          ]
+        },
+        {
+          "description": "MODULE_DESCRIPTION. Defaults to None.",
+          "name": "description",
+          "type": "str",
+          "optional": true,
+          "default": null,
+          "formats": []
+        },
+        {
+          "description": "MODULE_LONGDESCRIPTION. Defaults to None.",
+          "name": "long_description",
+          "type": "str",
+          "optional": true,
+          "default": null,
+          "formats": []
+        },
+        {
+          "description": "MODULE_URLSITE. Defaults to None.",
+          "name": "url",
+          "type": "str",
+          "optional": true,
+          "default": null,
+          "formats": []
+        },
+        {
+          "description": "firmware kind (``uf2`` or ``micropython``). Defaults to None.",
+          "name": "firmware",
+          "type": "str",
+          "optional": true,
+          "default": null,
+          "formats": []
+        },
+        {
+          "description": "deprecated alias for ``firmware=\"uf2\"``. Defaults to False.",
+          "name": "with_firmware",
+          "type": "bool",
+          "optional": true,
+          "default": false,
+          "formats": []
         }
       ],
       "returns": [],
@@ -72,6 +148,10 @@
         {
           "description": "if command failed",
           "type": "custom<CommandError>"
+        },
+        {
+          "description": "if options are invalid",
+          "type": "custom<InvalidParameter>"
         }
       ],
       "deprecated": null
@@ -191,7 +271,7 @@
         {
           "description": "documentation and check results",
           "formats": [
-            "{valid (bool): True if general documentation is valid, False otherwisedoc (dict): documentation outputcheck (dict): documentation check output}"
+            "{valid (bool): True if general documentation is valid, False otherwisedoc (dict): documentation outputcheck (dict): per-command check results (errors/warnings), not CLI envelope}"
           ],
           "type": "dict"
         }
@@ -237,6 +317,216 @@
       "raises": [],
       "deprecated": null
     },
+    "notify_sync_done": {
+      "descriptions": {
+        "short": "Tell the UI a source sync finished without restarting Cleep.",
+        "long": null
+      },
+      "args": [],
+      "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "notify_sync_failed": {
+      "descriptions": {
+        "short": "Tell the UI a source sync failed.",
+        "long": null
+      },
+      "args": [],
+      "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "notify_sync_started": {
+      "descriptions": {
+        "short": "Tell the UI a source sync is starting (cleep-cli watch).",
+        "long": null
+      },
+      "args": [],
+      "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "pico_firmware_build": {
+      "descriptions": {
+        "short": "Build UF2 firmwares for a module (streamed console output).",
+        "long": null
+      },
+      "args": [
+        {
+          "description": "module name",
+          "name": "module_name",
+          "type": "str",
+          "optional": false,
+          "default": null,
+          "formats": []
+        },
+        {
+          "description": "firmware slug under ``firmwares/``. Defaults to None.",
+          "name": "firmware",
+          "type": "str",
+          "optional": true,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "pico_firmware_flash": {
+      "descriptions": {
+        "short": "Package one firmware and offer it to CleepDesktop for flashing.",
+        "long": "Builds zip+manifest under ``APP_FIRMWARE_ROOT/<module>/``, then emits\n``update.module.firmware`` (propagated). Desktop downloads via\n``/firmware/...`` and opens Flash Pico \u2014 the Pico must be plugged into\nthe PC running CleepDesktop."
+      },
+      "args": [
+        {
+          "description": "module name",
+          "name": "module_name",
+          "type": "str",
+          "optional": false,
+          "default": null,
+          "formats": []
+        },
+        {
+          "description": "firmware folder slug under ``firmwares/``",
+          "name": "firmware",
+          "type": "str",
+          "optional": false,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [
+        {
+          "description": "published firmware descriptor",
+          "formats": [
+            "{id (str): firmware package id,hash (str): package hash,name (str): display name,app (str): module name,version (str): firmware version,firmware_version (str): firmware version alias,kind (str): firmware kind (uf2/micropython/\u2026),date (str): build date,targets (list): target board ids,requires_bootsel (bool): True when BOOTSEL flash is required,description (str): firmware description,urls (dict): download urls for zip and manifest,}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "pico_firmware_status": {
+      "descriptions": {
+        "short": "Return UF2 build status for module firmwares.",
+        "long": null
+      },
+      "args": [
+        {
+          "description": "module name",
+          "name": "module_name",
+          "type": "str",
+          "optional": false,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [
+        {
+          "description": "status payload",
+          "formats": [
+            "{module (str): module name,uf2_ready (bool): True when all UF2 firmwares are built,uf2_blocking (list): blocking firmware slugs,items (list): per-firmware status items,count (int): firmware count,cli_error (str): CLI error message when falling back locally,}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "pico_sdk_info": {
+      "descriptions": {
+        "short": "Return Pico SDK install metadata (cleep-cli pico sdk info).",
+        "long": "Also persists the snapshot in module config for the next UI load."
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "SDK info",
+          "formats": [
+            "{installed (bool): True if Pico SDK is installed,path (str): SDK install path,revision (str): git revision,version (str): reported SDK version,requested_version (str): version requested at install,pinned_version (str): version pinned by this developer app,updated_at (str): last update timestamp,toolchain_ok (bool): True if apt toolchain looks complete,disk_free_bytes (int): free disk space in bytes,disk_required_bytes (int): required disk space in bytes,disk_ok (bool): True if free space is sufficient,}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "pico_sdk_install": {
+      "descriptions": {
+        "short": "Install Pico SDK at the pinned ref (streamed console + step progress).",
+        "long": null
+      },
+      "args": [],
+      "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "pico_sdk_uninstall": {
+      "descriptions": {
+        "short": "Uninstall Pico SDK.",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "SDK info after uninstall",
+          "formats": [
+            "{installed (bool): False after a successful uninstall,}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "pico_sdk_update": {
+      "descriptions": {
+        "short": "Update Pico SDK to the pinned ref (streamed console + step progress).",
+        "long": null
+      },
+      "args": [],
+      "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "publish_application": {
+      "descriptions": {
+        "short": "Ask CleepDesktop to open the market publish flow for an application.",
+        "long": "Emits ``developer.publish.request`` (propagated). Desktop shows either\na market confirm dialog (when a Cleep website API URL is configured) or\nan interest / Discord info dialog otherwise."
+      },
+      "args": [
+        {
+          "description": "module name",
+          "name": "module_name",
+          "type": "str",
+          "optional": false,
+          "default": null,
+          "formats": []
+        },
+        {
+          "description": "version string (MODULE_VERSION). Defaults to None.",
+          "name": "version",
+          "type": "str",
+          "optional": true,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [
+        {
+          "description": "publish request acknowledgment",
+          "formats": [
+            "{started (bool): True when the Desktop publish request was emitted,module (str): module name,version (str): version string (may be empty),}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
     "restart_frontend": {
       "descriptions": {
         "short": "Send event to restart frontend",
@@ -264,6 +554,27 @@
       ],
       "returns": [],
       "raises": [],
+      "deprecated": null
+    },
+    "sync_core_sources": {
+      "descriptions": {
+        "short": "Clone or pull official Cleep core into ``/root/cleep-dev`` then coresync.",
+        "long": "Warning: ``cleep-cli coreget`` pulls the remote and syncs into execution\nfolders \u2014 local edits under the workspace can be overwritten."
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "True on success",
+          "formats": [],
+          "type": "bool"
+        }
+      ],
+      "raises": [
+        {
+          "description": "if cleep-cli coreget failed",
+          "type": "custom<CommandError>"
+        }
+      ],
       "deprecated": null
     },
     "valid_json": {
