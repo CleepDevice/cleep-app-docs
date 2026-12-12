@@ -1,5 +1,5 @@
 {
-  "version": "v2.3.1",
+  "version": "3.0.0",
   "doc": {
     "add_auth_account": {
       "descriptions": {
@@ -92,7 +92,7 @@
         {
           "description": "list of account names",
           "formats": [
-            "[account1 (str),account2 (str,...]"
+            "[account1 (str),account2 (str),...]"
           ],
           "type": "list"
         }
@@ -151,9 +151,9 @@
       ],
       "returns": [
         {
-          "description": "list of non working days of the year. List can be empty if error occured",
+          "description": "list of non working days of the year as ``(iso_date, label)`` tuples. List can be empty if error occured",
           "formats": [
-            "[{datetime (string): non working day (date in iso format YYYY-MM-DD)label (string): english name of non working day},...]"
+            "[(datetime (string), label (string)),...]"
           ],
           "type": "list"
         }
@@ -346,8 +346,8 @@
     },
     "set_sun": {
       "descriptions": {
-        "short": "\"",
-        "long": "Compute sun times (sunrise and sunset) according to configured position"
+        "short": "Compute sun times (sunrise and sunset) according to configured position",
+        "long": null
       },
       "args": [],
       "returns": [],
