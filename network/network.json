@@ -1,5 +1,5 @@
 {
-  "version": "v2.1.0",
+  "version": "3.0.0",
   "doc": {
     "delete_wifi_network_configuration": {
       "descriptions": {
@@ -80,7 +80,7 @@
     "enable_active_network_scan": {
       "descriptions": {
         "short": "Enable active network scan. It means application will scan every seconds network",
-        "long": "connectivity.\n\nAs it consumes device ressources, this feature will be automatically\ndisabled after configured amount of time. It can be disabled manually calling\ndisable_active_network_scan."
+        "long": "connectivity.\n\nAs it consumes device resources, this feature will be automatically\ndisabled after configured amount of time. It can be disabled manually calling\ndisable_active_network_scan."
       },
       "args": [],
       "returns": [],
@@ -205,7 +205,7 @@
           "formats": []
         },
         {
-          "description": "encryption type (see WpaSupplicantConf.ENCRYPTION_TYPE_XXX)",
+          "description": "encryption type (see WpaSupplicantConf.ENCRYPTION_TYPE_XXX + wpa3)",
           "name": "encryption",
           "type": "str",
           "optional": false,
