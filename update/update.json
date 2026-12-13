@@ -1,5 +1,5 @@
 {
-  "version": "v1.4.1",
+  "version": "2.0.0",
   "doc": {
     "check_cleep_updates": {
       "descriptions": {
@@ -37,6 +37,56 @@
       "raises": [],
       "deprecated": null
     },
+    "check_os_updates": {
+      "descriptions": {
+        "short": "Check for CleepOs updates using remote ``os-versions.json`` (cleep-os),",
+        "long": "with a local cache of the last successful download.\n\nStores the check timestamp in module config and returns the evaluation result."
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "OS updates infos",
+          "formats": [
+            "{updatable (bool): True if a newer CleepOs is availableprocessing (bool): True if an OS upgrade or dry-run is runningpending (bool): True if apply succeeded and reboot is still recommendedfailed (bool): True if last attempt failedversion (str): target CleepOs version when updatable (None otherwise)current (str): installed CleepOs versionsuite (str): Debian suite namechangelog (str): target changelog (None if not updatable)playbook_url (str): playbook URL (remote default when catalog leaves it null)playbook_sha256 (str): optional playbook checksum (None if none)min_cleep_version (str): minimum Cleep version required (None if none)blocks_cleep_update (bool): True if Cleep update must wait for OScleep_too_old (bool): True if OS update exists but Cleep is too olddry_run (bool): True while a dry-run is runningstatus (int): runner status (0 idle, 1 running, 2 success, 3 error)progress (int): 0-100 progress while processingphase (str): current playbook phase name (None if idle)error (str): last failure message (None if none)log_path (str): path to upgrade or dry-run log (None if none)last_attempt (dict): persisted last attempt from module config (None if none)}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [
+        {
+          "description": "if current CleepOs release cannot be read or check fails",
+          "type": "custom<CommandError>"
+        }
+      ],
+      "deprecated": null
+    },
+    "generate_os_conf_report": {
+      "descriptions": {
+        "short": "Manually rescan the filesystem and refresh the OS conf leftover report.",
+        "long": "Requires reporting to be enabled in Options."
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "report options and content",
+          "formats": [
+            "{enabled (bool): reporting option enabledautosend (bool): auto-send option enabledreport (dict): summary fields plus text (None if no report yet)}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [
+        {
+          "description": "if reporting is disabled",
+          "type": "custom<CommandInfo>"
+        },
+        {
+          "description": "if report generation fails",
+          "type": "custom<CommandError>"
+        }
+      ],
+      "deprecated": null
+    },
     "get_cleep_updates": {
       "descriptions": {
         "short": "Return cleep update infos",
@@ -48,6 +98,24 @@
           "description": "Cleep update infos",
           "formats": [
             "{updatable (bool): true if new version availableprocessing (bool): true if cleep update is runningpending (bool): true if cleep update has been done and a restart is requiredfailed (bool): True if last update failedversion (string): new available version (format x.x.x) (None if no update)changelog (string): update changelog (None if no update)packageurl (string): package url (None if no update)checksumurl (string): package checksum url (None if no update)}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_installable_modules": {
+      "descriptions": {
+        "short": "Return market applications that can be installed (or are libraries).",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "installable modules keyed by name",
+          "formats": [
+            "{<module_name> (dict): market metadata plus runtime flagsname (str): module nameversion (str): market versioninstalled (bool): True if present on devicelibrary (bool): True if library modulelocal (bool): True if local (not market-installed)core (bool): True if core modulecompat (str): compatibility stringboard_requires (list): board revision constraintscompatible (bool): True if compat and board match devicedeps (list): module dependencies}"
           ],
           "type": "dict"
         }
@@ -71,6 +139,24 @@
         }
       ],
       "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_market": {
+      "descriptions": {
+        "short": "Return cached market catalog (does not force a remote refresh).",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "market catalog",
+          "formats": [
+            "{update (int): last market aggregation timestamplist (dict): modules keyed by name (market metadata)}"
+          ],
+          "type": "dict"
+        }
+      ],
       "raises": [],
       "deprecated": null
     },
@@ -108,6 +194,119 @@
         }
       ],
       "raises": [],
+      "deprecated": null
+    },
+    "get_os_conf_report": {
+      "descriptions": {
+        "short": "Return last OS conf leftover report (paths and apt action lines only).",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "report options and content",
+          "formats": [
+            "{enabled (bool): reporting option enabledautosend (bool): auto-send option enabledreport (dict): summary fields plus text (None if no report yet)}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_os_dry_run_preview": {
+      "descriptions": {
+        "short": "Return the last OS upgrade dry-run preview (apt simulation + assessment).",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "preview payload",
+          "formats": [
+            "{available (bool): True when summary or text is presentsummary (str): apt summary line (None if missing)text (str): preview text including assessment sectiontarget_version (str): catalog target version (None if unknown)log_path (str): dry-run log pathverdict (str): \"ok\" or \"ko\" (None if nothing to analyze)findings (list): assessment findingsdisk (dict): free/needed disk detailsanalysis (dict): full analyze_os_dry_run result}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_os_info": {
+      "descriptions": {
+        "short": "Return current CleepOs identity from /etc/cleepos_version.",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "current CleepOs identity",
+          "formats": [
+            "{version (str): e.g. bullseye20231205suite (str): e.g. bullseyebuild (str): YYYYMMDD}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [
+        {
+          "description": "if /etc/cleepos_version is missing or invalid",
+          "type": "custom<CommandError>"
+        }
+      ],
+      "deprecated": null
+    },
+    "get_os_updates": {
+      "descriptions": {
+        "short": "Return last OS update check result (cached in memory, enriched with last attempt).",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "OS updates infos (same shape as check_os_updates), plus",
+          "formats": [
+            "{updatable (bool): True if a newer CleepOs is availableprocessing (bool): True if an OS upgrade or dry-run is runningpending (bool): True if apply succeeded and reboot is still recommendedfailed (bool): True if last attempt failedversion (str): target CleepOs version when updatable (None otherwise)current (str): installed CleepOs versionsuite (str): Debian suite namechangelog (str): target changelog (None if not updatable)playbook_url (str): playbook URL from catalog / default remoteplaybook_sha256 (str): optional playbook checksum (None if none)min_cleep_version (str): minimum Cleep version required (None if none)blocks_cleep_update (bool): True if Cleep update must wait for OScleep_too_old (bool): True if OS update exists but Cleep is too olddry_run (bool): True while a dry-run is runningstatus (int): runner status (0 idle, 1 running, 2 success, 3 error)progress (int): 0-100 progress while processingphase (str): current playbook phase name (None if idle)error (str): last failure message (None if none)log_path (str): path to upgrade or dry-run log (None if none)reboot_needed (bool): True if reboot is still recommended after applyreboot_triggered (bool): True if a reboot was already requestedlast_attempt (dict): persisted last attempt from module config (None if none)}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_os_upgrade_logs": {
+      "descriptions": {
+        "short": "Return OS apply or dry-run log contents for UI display.",
+        "long": "Prefers the live log file under /tmp; falls back to the excerpt saved in\nmodule config if the file is gone (for example after reboot)."
+      },
+      "args": [
+        {
+          "description": "True to read the dry-run log, False for apply log. Defaults to False.",
+          "name": "dry_run",
+          "type": "bool",
+          "optional": true,
+          "default": false,
+          "formats": []
+        }
+      ],
+      "returns": [
+        {
+          "description": "log payload",
+          "formats": [
+            "{text (str): full log or saved excerptpath (str): log file pathfrom_excerpt (bool): True when content comes from saved configdry_run (bool): True when this is the dry-run log}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [
+        {
+          "description": "if the path is invalid or no log is available",
+          "type": "custom<CommandError>"
+        },
+        {
+          "description": "if dry_run is not a boolean",
+          "type": "custom<InvalidParameter>"
+        }
+      ],
       "deprecated": null
     },
     "install_module": {
@@ -151,6 +350,85 @@
       "raises": [],
       "deprecated": null
     },
+    "register_local_module": {
+      "descriptions": {
+        "short": "Register a locally developed module already present on disk.",
+        "long": "Used by the developer application after scaffolding a new app. Does not\ndownload or unpack a package \u2014 only adds the module to CleepConf and\nrequests a Cleep restart."
+      },
+      "args": [
+        {
+          "description": "module name",
+          "name": "module_name",
+          "type": "str",
+          "optional": false,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [
+        {
+          "description": "True if module was registered",
+          "formats": [],
+          "type": "bool"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "request_os_reboot": {
+      "descriptions": {
+        "short": "Trigger a device reboot after a successful OS upgrade.",
+        "long": "Prefer the top-bar reboot button (``system.device.needreboot``); this RPC is a fallback."
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "reboot request result",
+          "formats": [
+            "{reboot_triggered (bool): True when reboot was accepted}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [
+        {
+          "description": "if there is no successful OS apply pending a reboot",
+          "type": "custom<CommandInfo>"
+        },
+        {
+          "description": "if the system reboot command fails",
+          "type": "custom<CommandError>"
+        }
+      ],
+      "deprecated": null
+    },
+    "send_os_conf_report": {
+      "descriptions": {
+        "short": "Send the last OS conf leftover report to Sentry (paths only, no file contents).",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "report options and content after send metadata update",
+          "formats": [
+            "{enabled (bool): reporting option enabledautosend (bool): auto-send option enabledreport (dict): summary fields plus text (None if no report yet)}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [
+        {
+          "description": "if reporting is disabled or no report is available",
+          "type": "custom<CommandInfo>"
+        },
+        {
+          "description": "if sending fails",
+          "type": "custom<CommandError>"
+        }
+      ],
+      "deprecated": null
+    },
     "set_automatic_update": {
       "descriptions": {
         "short": "Set automatic update values",
@@ -184,6 +462,69 @@
         }
       ],
       "raises": [],
+      "deprecated": null
+    },
+    "set_os_conf_report_options": {
+      "descriptions": {
+        "short": "Enable or disable OS conf leftover reporting and optional auto-send to Sentry.",
+        "long": null
+      },
+      "args": [
+        {
+          "description": "generate and show report after OS upgrade",
+          "name": "enabled",
+          "type": "bool",
+          "optional": false,
+          "default": null,
+          "formats": []
+        },
+        {
+          "description": "send report to Sentry automatically after generation",
+          "name": "autosend",
+          "type": "bool",
+          "optional": false,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [
+        {
+          "description": "saved options",
+          "formats": [
+            "{osconfreportenabled (bool): reporting enabledosconfreportautosend (bool): auto-send enabled}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [
+        {
+          "description": "if enabled or autosend is not a boolean",
+          "type": "custom<InvalidParameter>"
+        }
+      ],
+      "deprecated": null
+    },
+    "show_os_reboot_button": {
+      "descriptions": {
+        "short": "Re-emit ``system.device.needreboot`` so the top-bar device reboot button is shown.",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "display result",
+          "formats": [
+            "{shown (bool): True when the event was sent}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [
+        {
+          "description": "if no OS reboot is currently required",
+          "type": "custom<CommandInfo>"
+        }
+      ],
       "deprecated": null
     },
     "uninstall_module": {
@@ -256,6 +597,38 @@
       "args": [],
       "returns": [],
       "raises": [],
+      "deprecated": null
+    },
+    "update_os": {
+      "descriptions": {
+        "short": "Start a CleepOs minor suite upgrade using the remote playbook (cached locally).",
+        "long": "Runs asynchronously. Progress is reported with the ``update.os.update`` event.\nAfter a successful apply (not dry-run), ``system.device.needreboot`` is emitted\nso the top-bar device reboot button appears (not a Cleep-only restart)."
+      },
+      "args": [
+        {
+          "description": "Simulate apt only without installing packages or stamping version. Defaults to False.",
+          "name": "dry_run",
+          "type": "bool",
+          "optional": true,
+          "default": false,
+          "formats": []
+        }
+      ],
+      "returns": [],
+      "raises": [
+        {
+          "description": "if dry_run is not a boolean",
+          "type": "custom<InvalidParameter>"
+        },
+        {
+          "description": "if no OS update is available, Cleep is too old, or another update runs",
+          "type": "custom<CommandInfo>"
+        },
+        {
+          "description": "if the OS update target version is missing or playbook cannot be prepared",
+          "type": "custom<CommandError>"
+        }
+      ],
       "deprecated": null
     }
   }
