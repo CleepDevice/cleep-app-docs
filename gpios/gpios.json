@@ -1,5 +1,5 @@
 {
-  "version": "v1.2.1",
+  "version": "2.0.0",
   "doc": {
     "add_gpio": {
       "descriptions": {
@@ -40,7 +40,7 @@
           "formats": []
         },
         {
-          "description": "if true a callback will be triggered on gpio low level instead of high level",
+          "description": "if true a callback will be triggered on gpio high level instead of low level",
           "name": "inverted",
           "type": "bool",
           "optional": false,
@@ -384,7 +384,7 @@
     },
     "turn_off": {
       "descriptions": {
-        "short": "Turn off specified device",
+        "short": "Turn off specified output gpio",
         "long": null
       },
       "args": [
@@ -414,7 +414,7 @@
     },
     "turn_on": {
       "descriptions": {
-        "short": "Turn on specified device",
+        "short": "Turn on specified output gpio",
         "long": null
       },
       "args": [
