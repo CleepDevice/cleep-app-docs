@@ -1,5 +1,5 @@
 {
-  "version": "v1.2.0",
+  "version": "2.0.0",
   "doc": {
     "add_alarm": {
       "descriptions": {
@@ -140,7 +140,7 @@
       ],
       "returns": [
         {
-          "description": "True if alarm enabled, True if disabled",
+          "description": "True if alarm enabled, False if disabled",
           "formats": [],
           "type": "bool"
         }
