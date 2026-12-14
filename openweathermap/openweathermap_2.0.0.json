@@ -1,0 +1,68 @@
+{
+  "get_forecast": {
+    "descriptions": {
+      "short": "Return last cached forecast (3-hour steps, up to 5 days).",
+      "long": "May be empty if Cleep just restarted or forecast fetch failed."
+    },
+    "args": [],
+    "returns": [
+      {
+        "description": "forecast entries from OWM free Forecast 5 day / 3 hour API",
+        "formats": [
+          "[{dt (int): forecast unix timestamp,main (dict): {temp (float): temperature \u00b0C,humidity (float): humidity %,pressure (float): pressure hPa,...},weather (list): [{id (int): OWM condition id,main (str): condition group,description (str): condition text,icon (str): icon code (e.g. \"01d\"),},...],clouds (dict): cloudiness data,wind (dict): {speed (float): wind speed m/s,deg (float): wind direction degrees,},visibility (int): visibility meters,pop (float): probability of precipitation 0..1,rain (dict): precipitation volume when present,sys (dict): part-of-day metadata,dt_txt (str): forecast time as text,},...]"
+        ],
+        "type": "list"
+      }
+    ],
+    "raises": [],
+    "deprecated": null
+  },
+  "get_weather": {
+    "descriptions": {
+      "short": "Return current weather device fields (dashboard / action scripts).",
+      "long": null
+    },
+    "args": [],
+    "returns": [
+      {
+        "description": "openweathermap device data",
+        "formats": [
+          "{uuid (str): device uuid,type (str): always \"openweathermap\",name (str): device display name,lastupdate (int): unix timestamp of last successful weather refresh (or None),celsius (float): temperature in \u00b0C (or None),fahrenheit (float): temperature in \u00b0F (or None),humidity (float): relative humidity % (or None),pressure (float): pressure in hPa (or None),windspeed (float): wind speed in m/s (or None),winddirection (str): 16-point compass label (or None),winddegrees (float): wind direction in degrees (or None),code (int): OWM weather condition id (or None),condition (str): human-readable condition (or None),icon (str): OWM icon URL (or None),}"
+        ],
+        "type": "dict"
+      }
+    ],
+    "raises": [],
+    "deprecated": null
+  },
+  "set_apikey": {
+    "descriptions": {
+      "short": "Set openweathermap apikey",
+      "long": null
+    },
+    "args": [
+      {
+        "description": "OWM apikey",
+        "name": "apikey",
+        "type": "str",
+        "optional": false,
+        "default": null,
+        "formats": []
+      }
+    ],
+    "returns": [
+      {
+        "description": "True if apikey saved successfully",
+        "formats": [],
+        "type": "bool"
+      }
+    ],
+    "raises": [
+      {
+        "description": "if weather or forecast probe fails with this key",
+        "type": "Exception"
+      }
+    ],
+    "deprecated": null
+  }
+}
