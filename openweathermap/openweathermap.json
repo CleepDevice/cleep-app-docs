@@ -1,17 +1,17 @@
 {
-  "version": "v1.3.0",
+  "version": "2.0.0",
   "doc": {
     "get_forecast": {
       "descriptions": {
-        "short": "Return last forecast information.",
-        "long": "May be empty if cleep just restarted."
+        "short": "Return last cached forecast (3-hour steps, up to 5 days).",
+        "long": "May be empty if Cleep just restarted or forecast fetch failed."
       },
       "args": [],
       "returns": [
         {
-          "description": "list of forecast data (every 3 hours)",
+          "description": "forecast entries from OWM free Forecast 5 day / 3 hour API",
           "formats": [
-            "[{maini (dict),weather (dict),clouds (dict),wind (dict),visibility (int),pop (float),rain (dict),sys (dict),},...]"
+            "[{dt (int): forecast unix timestamp,main (dict): {temp (float): temperature \u00b0C,humidity (float): humidity %,pressure (float): pressure hPa,...},weather (list): [{id (int): OWM condition id,main (str): condition group,description (str): condition text,icon (str): icon code (e.g. \"01d\"),},...],clouds (dict): cloudiness data,wind (dict): {speed (float): wind speed m/s,deg (float): wind direction degrees,},visibility (int): visibility meters,pop (float): probability of precipitation 0..1,rain (dict): precipitation volume when present,sys (dict): part-of-day metadata,dt_txt (str): forecast time as text,},...]"
           ],
           "type": "list"
         }
@@ -21,15 +21,15 @@
     },
     "get_weather": {
       "descriptions": {
-        "short": "Return current weather conditions",
-        "long": "Useful to use it in action script"
+        "short": "Return current weather device fields (dashboard / action scripts).",
+        "long": null
       },
       "args": [],
       "returns": [
         {
-          "description": "device information",
+          "description": "openweathermap device data",
           "formats": [
-            "{coord (dict),weather (list),base (str),main (dict),visibility (int),wind (dict),rain (dict),clouds (dict),dt (float),sys (dict),timezone (int),id (int),name (str),cod (int),}"
+            "{uuid (str): device uuid,type (str): always \"openweathermap\",name (str): device display name,lastupdate (int): unix timestamp of last successful weather refresh (or None),celsius (float): temperature in \u00b0C (or None),fahrenheit (float): temperature in \u00b0F (or None),humidity (float): relative humidity % (or None),pressure (float): pressure in hPa (or None),windspeed (float): wind speed in m/s (or None),winddirection (str): 16-point compass label (or None),winddegrees (float): wind direction in degrees (or None),code (int): OWM weather condition id (or None),condition (str): human-readable condition (or None),icon (str): OWM icon URL (or None),}"
           ],
           "type": "dict"
         }
@@ -61,8 +61,8 @@
       ],
       "raises": [
         {
-          "description": "if error occured while using apikey to get current weather",
-          "type": "custom<CommandError>"
+          "description": "if weather or forecast probe fails with this key",
+          "type": "Exception"
         }
       ],
       "deprecated": null
