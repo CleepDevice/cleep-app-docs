@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "2.0.0",
   "doc": {
     "add_track": {
       "descriptions": {
@@ -101,6 +101,42 @@
       ],
       "deprecated": null
     },
+    "get_codec_pack_install_status": {
+      "descriptions": {
+        "short": "Return optional codec pack install job status.",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "status",
+          "formats": [
+            "{processing (bool),pack (str|None),progress (int): 0-100,failed (bool),message (str|None),}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_codec_packs": {
+      "descriptions": {
+        "short": "Return optional codec packs and install status.",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "packs info",
+          "formats": [
+            "{packs (list): [{name (str),label (str),description (str),package (str),formats (list),installed (bool),},...],formats (list): currently supported mime types,install (dict): current install job status (see get_codec_pack_install_status),}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
     "get_players": {
       "descriptions": {
         "short": "Return list of players",
@@ -144,6 +180,60 @@
         }
       ],
       "raises": [],
+      "deprecated": null
+    },
+    "get_supported_audio_formats": {
+      "descriptions": {
+        "short": "Return mime types currently playable (core + installed optional packs).",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "currently playable audio mime types",
+          "formats": [
+            "[mime (str): e.g. \"audio/mpeg\", \"audio/ogg\", \"audio/flac\",...]"
+          ],
+          "type": "list"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "install_codec_pack": {
+      "descriptions": {
+        "short": "Start asynchronous install of an optional codec pack (apt).",
+        "long": null
+      },
+      "args": [
+        {
+          "description": "pack key (e.g. \"good\")",
+          "name": "pack_name",
+          "type": "str",
+          "optional": false,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [
+        {
+          "description": "install job status",
+          "formats": [
+            "{processing (bool): True while apt install is running,pack (str|None): pack name being installed,progress (int): 0-100,failed (bool): True if last install failed,message (str|None): status or error message,}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [
+        {
+          "description": "unknown pack",
+          "type": "custom<InvalidParameter>"
+        },
+        {
+          "description": "install already running or pack already installed",
+          "type": "custom<CommandInfo>"
+        }
+      ],
       "deprecated": null
     },
     "pause_playback": {
@@ -197,8 +287,8 @@
     },
     "play_next_track": {
       "descriptions": {
-        "short": "Play next track in specified player playlist",
-        "long": "If there is no next track in playlist, current player playback is stopped and player is destroyed.\nYou will need to call play command again to create new player."
+        "short": "Play next track in specified player playlist.",
+        "long": "If there is no next track and repeat is off, returns False and keeps\nthe current track playing (player is not destroyed \u2014 that happens on EOS)."
       },
       "args": [
         {
@@ -227,8 +317,8 @@
     },
     "play_previous_track": {
       "descriptions": {
-        "short": "Play previous track in specified player playlist",
-        "long": "If there is no previous track, current playback is restarted"
+        "short": "Play previous track in specified player playlist.",
+        "long": "If there is no previous track, current playback is restarted."
       },
       "args": [
         {
@@ -305,6 +395,25 @@
         {
           "description": "track index (0 is the first playlist track)",
           "name": "track_index",
+          "type": "int",
+          "optional": false,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "set_crossfade": {
+      "descriptions": {
+        "short": "Configure playlist crossfade duration.",
+        "long": "When > 0, track transitions overlap (outgoing fades out while incoming\nfades in) using the audiomixer engine. When 0, transitions are hard cuts\non playbin (existing behaviour)."
+      },
+      "args": [
+        {
+          "description": "overlap duration in milliseconds (0 disables)",
+          "name": "crossfade_ms",
           "type": "int",
           "optional": false,
           "default": null,
@@ -451,7 +560,7 @@
           "formats": []
         },
         {
-          "description": "player volume. Defaults to 100.",
+          "description": "Playback volume between 1 and 100. Defaults to 100.",
           "name": "volume",
           "type": "int",
           "optional": true,
