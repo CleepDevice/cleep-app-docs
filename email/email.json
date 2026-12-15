@@ -1,9 +1,9 @@
 {
-  "version": "v2.0.0",
+  "version": "3.0.0",
   "doc": {
     "send_email": {
       "descriptions": {
-        "short": "Send test email",
+        "short": "Send an email using the configured SMTP provider.",
         "long": null
       },
       "args": [
@@ -24,7 +24,7 @@
           "formats": []
         },
         {
-          "description": "coma separated recipients",
+          "description": "comma separated recipients",
           "name": "recipient",
           "type": "str",
           "optional": false,
@@ -32,7 +32,7 @@
           "formats": []
         },
         {
-          "description": "coma separated carbon copy recipients. Defaults to None",
+          "description": "comma separated carbon copy recipients. Defaults to None.",
           "name": "cc",
           "type": "str",
           "optional": true,
@@ -40,7 +40,7 @@
           "formats": []
         },
         {
-          "description": "coma separated blind carbon copy recipients. Defaults to None",
+          "description": "comma separated blind carbon copy recipients. Defaults to None.",
           "name": "bcc",
           "type": "str",
           "optional": true,
@@ -48,13 +48,13 @@
           "formats": []
         },
         {
-          "description": "list of attachments. Must be filepaths. Defaults to None",
+          "description": "list of attachments. Must be filepaths. Defaults to None.",
           "name": "attachments",
           "type": "list",
           "optional": true,
           "default": null,
           "formats": [
-            "( filepath1, filepath2, ...)"
+            "[filepath1 (str),filepath2 (str),...]"
           ]
         },
         {
@@ -83,7 +83,7 @@
       },
       "args": [
         {
-          "description": "choosen provider from list",
+          "description": "chosen provider from list",
           "name": "provider",
           "type": "str",
           "optional": false,
@@ -115,7 +115,7 @@
           "formats": []
         },
         {
-          "description": "password to connect to custom smtp server",
+          "description": "password to connect to smtp server. Empty/None keeps the previously stored password.",
           "name": "password",
           "type": "str",
           "optional": true,
@@ -139,8 +139,16 @@
           "formats": []
         },
         {
-          "description": "email sender",
+          "description": "email sender (From)",
           "name": "sender",
+          "type": "str",
+          "optional": true,
+          "default": null,
+          "formats": []
+        },
+        {
+          "description": "default alert recipient (To)",
+          "name": "recipient",
           "type": "str",
           "optional": true,
           "default": null,
@@ -155,7 +163,7 @@
         }
       ],
       "raises": [],
-      "deprecated": "replaced by other_function"
+      "deprecated": null
     },
     "test": {
       "descriptions": {
@@ -164,7 +172,7 @@
       },
       "args": [
         {
-          "description": "coma separated recipients",
+          "description": "comma separated recipients",
           "name": "recipient",
           "type": "str",
           "optional": false,
