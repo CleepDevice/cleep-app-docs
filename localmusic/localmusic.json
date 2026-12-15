@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "2.0.0",
   "doc": {
     "add_music_file": {
       "descriptions": {
@@ -56,7 +56,7 @@
           "optional": false,
           "default": null,
           "formats": [
-            "[filename1 (str),filenale2 (str),...]"
+            "[filename1 (str),filename2 (str),...]"
           ]
         }
       ],
@@ -179,7 +179,7 @@
       },
       "args": [
         {
-          "description": "playlist name to rename",
+          "description": "playlist name to set as default",
           "name": "playlist_name",
           "type": "str",
           "optional": false,
