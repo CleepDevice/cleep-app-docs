@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.0",
+  "version": "2.0.0",
   "doc": {
     "add_area": {
       "descriptions": {
@@ -94,12 +94,17 @@
       ],
       "returns": [
         {
-          "description": "True if mode set sucessfully",
+          "description": "True if mode set successfully",
           "formats": [],
           "type": "bool"
         }
       ],
-      "raises": [],
+      "raises": [
+        {
+          "description": "if mode cannot be applied on GPIOs",
+          "type": "custom<CommandError>"
+        }
+      ],
       "deprecated": null
     }
   }
