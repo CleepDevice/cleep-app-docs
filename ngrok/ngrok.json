@@ -1,6 +1,64 @@
 {
-  "version": "v1.0.1",
+  "version": "2.0.0",
   "doc": {
+    "get_gateway_access": {
+      "descriptions": {
+        "short": "Return Desktop-only gateway credentials (token + header names).",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "``{\"token\", \"header_auth\", \"header_target\", \"peers_path\"}`` or ``None`` if the token could not be created",
+          "formats": [],
+          "type": "dict|None"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_gateway_peers": {
+      "descriptions": {
+        "short": "Return LAN peers reachable through this gateway (excludes Desktop / self).",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "peer catalogue entries (may be empty)",
+          "formats": [],
+          "type": "list"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_published_public_url": {
+      "descriptions": {
+        "short": "Return the last successfully registered public URL, or None.",
+        "long": null
+      },
+      "args": [],
+      "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_remote_url_refresh": {
+      "descriptions": {
+        "short": "Return cloud-API descriptor + secret + gateway access for Desktop.",
+        "long": "When the cloud API key is missing, still return ``gateway`` alone so\nDesktop can use the LAN gateway without URL refresh."
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "refresh/gateway payload, or None when neither is available",
+          "formats": [],
+          "type": "dict|None"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    },
     "get_tunnel_info": {
       "descriptions": {
         "short": "Returns cleep tunnel info",
@@ -11,7 +69,7 @@
         {
           "description": "tunnel info or None if tunnel does not exist",
           "formats": [
-            "{id (str): tunnel identifier,publicurl (str) : tunnel public urlproto (str): tunnel protocal (http|https)metrics (dict): tunnel metrics (see https://ngrok.com/docs/agent/api/#request-2),}"
+            "{id (str): tunnel identifier,publicurl (str) : tunnel public urlproto (str): tunnel protocol (http|https)metrics (dict): tunnel metrics (see https://ngrok.com/docs/agent/api/#request-2),}"
           ],
           "type": "dict"
         }
@@ -19,10 +77,49 @@
       "raises": [],
       "deprecated": null
     },
+    "restart_agent": {
+      "descriptions": {
+        "short": "Restart the ngrok systemd agent (drops any open tunnel).",
+        "long": null
+      },
+      "args": [],
+      "returns": [],
+      "raises": [
+        {
+          "description": "if the agent fails to restart or become ready",
+          "type": "custom<CommandError>"
+        }
+      ],
+      "deprecated": null
+    },
+    "set_api_key": {
+      "descriptions": {
+        "short": "Set ngrok cloud API key used by Desktop to refresh the public URL off-LAN.",
+        "long": "Distinct from the agent authtoken (``authkey``)."
+      },
+      "args": [
+        {
+          "description": "ngrok API key from the dashboard",
+          "name": "api_key",
+          "type": "str",
+          "optional": false,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [],
+      "raises": [
+        {
+          "description": "if saving config failed",
+          "type": "custom<CommandError>"
+        }
+      ],
+      "deprecated": null
+    },
     "set_auth_key": {
       "descriptions": {
-        "short": "Set ngrok agent auth key",
-        "long": null
+        "short": "Set ngrok agent auth key.",
+        "long": "A running agent keeps its previous token until it is restarted."
       },
       "args": [
         {
@@ -96,6 +193,21 @@
       "raises": [
         {
           "description": "if command failed",
+          "type": "custom<CommandError>"
+        }
+      ],
+      "deprecated": null
+    },
+    "update_binary": {
+      "descriptions": {
+        "short": "Update ngrok binary using binary self update",
+        "long": null
+      },
+      "args": [],
+      "returns": [],
+      "raises": [
+        {
+          "description": "if an update is already running or the update command failed to start",
           "type": "custom<CommandError>"
         }
       ],
