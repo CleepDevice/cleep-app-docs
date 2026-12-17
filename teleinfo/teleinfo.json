@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "doc": {
+    "event_received": {
+      "descriptions": {
+        "short": "Handle midnight consumption roll-up for charts.",
+        "long": null
+      },
+      "args": [
+        {
+          "description": "bus event",
+          "name": "event",
+          "type": "custom<MessageRequest>",
+          "optional": false,
+          "default": null,
+          "formats": []
+        }
+      ],
+      "returns": [],
+      "raises": [],
+      "deprecated": null
+    },
+    "get_teleinfo": {
+      "descriptions": {
+        "short": "Return latest teleinfo labels for the config UI.",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "TIC labels from the last sample",
+          "formats": [
+            "[{key (str): TIC label name (ADCO, IINST, \u2026),value (str): raw label value from the meter,},...]"
+          ],
+          "type": "list"
+        }
+      ],
+      "raises": [],
+      "deprecated": null
+    }
+  }
+}
