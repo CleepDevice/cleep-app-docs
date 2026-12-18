@@ -1,0 +1,86 @@
+{
+  "send_sms": {
+    "descriptions": {
+      "short": "Send sms message",
+      "long": null
+    },
+    "args": [
+      {
+        "description": "message to send",
+        "name": "message",
+        "type": "str",
+        "optional": false,
+        "default": null,
+        "formats": []
+      }
+    ],
+    "returns": [
+      {
+        "description": "True if the SMS was accepted by Free Mobile",
+        "formats": [],
+        "type": "bool"
+      }
+    ],
+    "raises": [
+      {
+        "description": "credentials missing or Free Mobile API error",
+        "type": "custom<CommandError>"
+      }
+    ],
+    "deprecated": null
+  },
+  "set_credentials": {
+    "descriptions": {
+      "short": "Set FreemobileSms credentials",
+      "long": null
+    },
+    "args": [
+      {
+        "description": "userid (8 digits)",
+        "name": "userid",
+        "type": "str",
+        "optional": false,
+        "default": null,
+        "formats": []
+      },
+      {
+        "description": "API key. Empty/None keeps the previously stored key.",
+        "name": "apikey",
+        "type": "str",
+        "optional": true,
+        "default": null,
+        "formats": []
+      }
+    ],
+    "returns": [
+      {
+        "description": "True if credentials saved successfully",
+        "formats": [],
+        "type": "bool"
+      }
+    ],
+    "raises": [],
+    "deprecated": null
+  },
+  "test": {
+    "descriptions": {
+      "short": "Send test sms",
+      "long": null
+    },
+    "args": [],
+    "returns": [
+      {
+        "description": "True if test succeed",
+        "formats": [],
+        "type": "bool"
+      }
+    ],
+    "raises": [
+      {
+        "description": "failed to send SMS",
+        "type": "custom<CommandError>"
+      }
+    ],
+    "deprecated": null
+  }
+}
