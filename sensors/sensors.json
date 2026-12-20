@@ -1,5 +1,5 @@
 {
-  "version": "v1.2.0",
+  "version": "2.0.0",
   "doc": {
     "add_sensor": {
       "descriptions": {
@@ -73,7 +73,7 @@
     },
     "get_onewire_devices": {
       "descriptions": {
-        "short": "Scan for devices connected on 1wire bus",
+        "short": "Scan for devices connected on the 1-Wire bus",
         "long": null
       },
       "args": [],
@@ -81,9 +81,9 @@
         {
           "description": "list of onewire devices",
           "formats": [
-            "{device (dict): onewire devicepath (string): device onewire path}"
+            "[{device (string): onewire device name,path (string): device onewire path}]"
           ],
-          "type": "dict"
+          "type": "list"
         }
       ],
       "raises": [],
