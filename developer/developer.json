@@ -3,8 +3,8 @@
   "doc": {
     "build_application": {
       "descriptions": {
-        "short": "Build application archive (zip format)",
-        "long": "Archive is not protected by password"
+        "short": "Start building the application archive (zip) asynchronously.",
+        "long": "Progress and completion are published on ``developer.build.progress``.\nUse :meth:`cancel_build` to stop a running build."
       },
       "args": [
         {
@@ -16,13 +16,39 @@
           "formats": []
         }
       ],
-      "returns": [],
-      "raises": [
+      "returns": [
         {
-          "description": "if build failed",
-          "type": "Exception"
+          "description": "build start acknowledgment",
+          "formats": [
+            "{started (bool): True when the build was started,}"
+          ],
+          "type": "dict"
         }
       ],
+      "raises": [
+        {
+          "description": "if a build is already running",
+          "type": "custom<CommandError>"
+        }
+      ],
+      "deprecated": null
+    },
+    "cancel_build": {
+      "descriptions": {
+        "short": "Cancel the running application build if any.",
+        "long": null
+      },
+      "args": [],
+      "returns": [
+        {
+          "description": "build cancel acknowledgment",
+          "formats": [
+            "{cancelled (bool): True when the running build was cancelled,}"
+          ],
+          "type": "dict"
+        }
+      ],
+      "raises": [],
       "deprecated": null
     },
     "check_application": {
@@ -42,9 +68,9 @@
       ],
       "returns": [
         {
-          "description": "check results for backend/frontend/scripts/tests/changelog/breaking_changes/firmwares",
+          "description": "check results",
           "formats": [
-            "{backend (dict): backend check report (errors/warnings/\u2026),frontend (dict): frontend check report,scripts (dict): scripts check report,tests (dict): tests check report,changelog (dict): changelog check report,breaking_changes (dict): breaking changes report,firmwares (dict): firmwares check report,}"
+            "{backend (dict): backend check report,frontend (dict): frontend check report,scripts (dict): scripts check report,tests (dict): tests check report,changelog (dict): changelog check report,breaking_changes (dict): breaking changes report,pragma (dict): pragma budget check report,filesystem (dict): unmanaged filesystem check report,firmwares (dict): firmwares check report,}"
           ],
           "type": "dict"
         }
@@ -300,7 +326,7 @@
     },
     "launch_tests": {
       "descriptions": {
-        "short": "Launch unit tests",
+        "short": "Launch unit tests, then coverage threshold check, optionally functional tests.",
         "long": null
       },
       "args": [
@@ -310,6 +336,14 @@
           "type": "str",
           "optional": false,
           "default": null,
+          "formats": []
+        },
+        {
+          "description": "also run ``modtests --functional`` after unit tests. Defaults to False.",
+          "name": "include_functional",
+          "type": "bool",
+          "optional": true,
+          "default": false,
           "formats": []
         }
       ],
