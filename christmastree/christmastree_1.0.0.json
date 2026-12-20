@@ -1,0 +1,166 @@
+{
+  "off": {
+    "descriptions": {
+      "short": "Turn the tree off and stop animations.",
+      "long": null
+    },
+    "args": [],
+    "returns": [],
+    "raises": [],
+    "deprecated": null
+  },
+  "on": {
+    "descriptions": {
+      "short": "Turn the tree on (current mode from config).",
+      "long": null
+    },
+    "args": [],
+    "returns": [],
+    "raises": [],
+    "deprecated": null
+  },
+  "set_brightness": {
+    "descriptions": {
+      "short": "Set global brightness (0.0\u20131.0).",
+      "long": null
+    },
+    "args": [
+      {
+        "description": "brightness level",
+        "name": "brightness",
+        "type": "float",
+        "optional": false,
+        "default": null,
+        "formats": []
+      }
+    ],
+    "returns": [],
+    "raises": [],
+    "deprecated": null
+  },
+  "set_color": {
+    "descriptions": {
+      "short": "Set solid RGB colour. If mode is solid, apply it; otherwise keep it as",
+      "long": "the base colour for animated modes."
+    },
+    "args": [
+      {
+        "description": "[r, g, b] each 0.0\u20131.0",
+        "name": "color",
+        "type": "list|tuple",
+        "optional": false,
+        "default": null,
+        "formats": []
+      }
+    ],
+    "returns": [],
+    "raises": [],
+    "deprecated": null
+  },
+  "set_mode": {
+    "descriptions": {
+      "short": "Select lighting mode and turn the tree on.",
+      "long": null
+    },
+    "args": [
+      {
+        "description": "one of solid, twinkle, rainbow, chase, christmas",
+        "name": "mode",
+        "type": "str",
+        "optional": false,
+        "default": null,
+        "formats": []
+      }
+    ],
+    "returns": [],
+    "raises": [],
+    "deprecated": null
+  },
+  "set_restore_power": {
+    "descriptions": {
+      "short": "After a Cleep restart, restore last on/off (True) or leave the tree off (False).",
+      "long": null
+    },
+    "args": [
+      {
+        "description": "True to restore last power state",
+        "name": "enabled",
+        "type": "bool",
+        "optional": false,
+        "default": null,
+        "formats": []
+      }
+    ],
+    "returns": [],
+    "raises": [],
+    "deprecated": null
+  },
+  "set_schedule": {
+    "descriptions": {
+      "short": "Configure the daily on/off schedule.",
+      "long": null
+    },
+    "args": [
+      {
+        "description": "True to enforce schedule from parameters.time.now",
+        "name": "enabled",
+        "type": "bool",
+        "optional": false,
+        "default": null,
+        "formats": []
+      },
+      {
+        "description": "local time when the tree turns on",
+        "name": "time_on",
+        "type": "dict",
+        "optional": false,
+        "default": null,
+        "formats": [
+          "{hour (int): hour from 0 to 23,minute (int): minute from 0 to 59}"
+        ]
+      },
+      {
+        "description": "local time when the tree turns off",
+        "name": "time_off",
+        "type": "dict",
+        "optional": false,
+        "default": null,
+        "formats": [
+          "{hour (int): hour from 0 to 23,minute (int): minute from 0 to 59}"
+        ]
+      },
+      {
+        "description": "weekdays when the schedule is active",
+        "name": "days",
+        "type": "dict",
+        "optional": false,
+        "default": null,
+        "formats": [
+          "{mon (bool): True if the schedule applies on Monday,tue (bool): True if the schedule applies on Tuesday,wed (bool): True if the schedule applies on Wednesday,thu (bool): True if the schedule applies on Thursday,fri (bool): True if the schedule applies on Friday,sat (bool): True if the schedule applies on Saturday,sun (bool): True if the schedule applies on Sunday}"
+        ]
+      }
+    ],
+    "returns": [],
+    "raises": [],
+    "deprecated": null
+  },
+  "set_speed": {
+    "descriptions": {
+      "short": "Set animation speed as seconds between frames (lower = faster).",
+      "long": null
+    },
+    "args": [
+      {
+        "description": "interval in seconds (MIN_SPEED\u2013MAX_SPEED)",
+        "name": "speed",
+        "type": "float",
+        "optional": false,
+        "default": null,
+        "formats": []
+      }
+    ],
+    "returns": [],
+    "raises": [],
+    "deprecated": null
+  }
+}
