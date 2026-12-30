@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "doc": {
     "get_gateway_access": {
       "descriptions": {
@@ -80,7 +80,7 @@
     "restart_agent": {
       "descriptions": {
         "short": "Restart the ngrok systemd agent (drops any open tunnel).",
-        "long": null
+        "long": "When autostart is enabled, the ``cleep`` tunnel is opened again after\nthe agent is ready."
       },
       "args": [],
       "returns": [],
